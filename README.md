@@ -45,35 +45,6 @@ The configured local URLs are:
 
 When running in Development, Swagger UI is available at `/swagger`.
 
-## API overview
-
-### Public
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `POST` | `/api/auth/register` | Register an account |
-| `POST` | `/api/auth/login` | Sign in and receive a token |
-| `POST` | `/api/auth/forgot-password` | Request a password reset |
-| `POST` | `/api/auth/reset-password` | Reset a password |
-| `GET` | `/api/products` | List products; optionally filter by `categoryId` |
-| `GET` | `/api/products/search` | Search and filter products |
-| `GET` | `/api/products/{slug}` | Get a product by slug |
-| `GET` | `/api/categories` | List public categories |
-| `GET` | `/api/products/{productId}/reviews` | List reviews for a product |
-
-### Buyer (JWT required, Buyer role)
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `GET` | `/api/cart` | View the cart |
-| `POST` | `/api/cart/items` | Add an item |
-| `PATCH` | `/api/cart/items/{id}` | Update an item quantity |
-| `DELETE` | `/api/cart/items/{id}` | Remove an item |
-| `POST` | `/api/orders/checkout` | Place an order |
-| `GET` | `/api/orders` | List the buyer's orders |
-| `GET` | `/api/orders/{id}` | View an order |
-| `PATCH` | `/api/orders/{id}/cancel` | Cancel an order |
-| `POST` | `/api/reviews` | Create a review |
 
 ### Seller (JWT required, Seller role)
 
@@ -85,12 +56,5 @@ Admin endpoints are under `/api/admin`: dashboard, seller applications and appro
 
 For request and response schemas, use Swagger UI while the app is running in Development.
 
-## Security
 
-Send authenticated requests with the header:
 
-```http
-Authorization: Bearer <JWT>
-```
-
-Keep `.env` and local configuration files containing secrets out of source control. If a secret has already been pushed, rotate it.
