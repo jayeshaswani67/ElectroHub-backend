@@ -1,0 +1,61 @@
+@Marketplace.Api_HostAddress = http://localhost:5239
+
+@sellerToken = replace-with-seller-jwt
+@adminToken = replace-with-admin-jwt
+@sellerId = replace-with-seller-id
+
+### Seller submits or updates store profile
+POST {{Marketplace.Api_HostAddress}}/api/seller/profile
+Content-Type: application/json
+Authorization: Bearer {{sellerToken}}
+
+{
+  "sellerName": "Electronics World",
+  "legalName": "Electronics World Private Limited",
+  "email": "seller@example.com",
+  "storeName": "Electronics World",
+  "storeDescription": "Consumer electronics and accessories.",
+  "locationAddress": "12 Market Road, Shop 8",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "pinCode": "400001",
+  "phoneNumber": "+919876543210",
+  "gstNumber": "27ABCDE1234F1Z5",
+  "panNumber": "ABCDE1234F"
+}
+
+### Seller views store profile
+GET {{Marketplace.Api_HostAddress}}/api/seller/profile
+Accept: application/json
+Authorization: Bearer {{sellerToken}}
+
+### Seller checks their application approval status
+GET {{Marketplace.Api_HostAddress}}/api/seller/application/status
+Accept: application/json
+Authorization: Bearer {{sellerToken}}
+
+### Admin views seller applications
+GET {{Marketplace.Api_HostAddress}}/api/admin/sellers
+Accept: application/json
+Authorization: Bearer {{adminToken}}
+
+### Admin views pending seller applications
+GET {{Marketplace.Api_HostAddress}}/api/admin/sellers?status=Pending
+Accept: application/json
+Authorization: Bearer {{adminToken}}
+
+### Admin views a seller application
+GET {{Marketplace.Api_HostAddress}}/api/admin/sellers/{{sellerId}}
+Accept: application/json
+Authorization: Bearer {{adminToken}}
+
+### Admin approves a seller application
+PUT {{Marketplace.Api_HostAddress}}/api/admin/sellers/{{sellerId}}
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "sellerApprovalStatus": "Approved"
+}
+
+###
